@@ -31,7 +31,7 @@
 	</object>
 	
 	<object Name="Sibs_CatsDogs_RockyPelt" Inherits="Item">
-		<part Name="Render" DisplayName="{{w|lithic lion pelt}}" ColorString="&amp;y" Tile="Items/catsdogs/rockypelt.png" DetailColor="w" />
+		<part Name="Render" DisplayName="{{w|lithic lion pelt}}" ColorString="&amp;y" Tile="Items/catsdogs/rockypelt.png" DetailColor="w" RenderString="*" />
 		<part Name="Description" Short="Rolled-up lithic hide grinds whenever it shifts, raining grit on its surroundings." />
 		<part Name="Physics" Weight="10" Category="Trade Goods" />
 		<part Name="Commerce" Value="200" />
@@ -43,8 +43,8 @@
 	<!--Loot-->
 	
 	<object Name="Sibs_CatsDogs_SpikedCollar" Inherits="BaseFaceJewelry">
-		<part Name="Render" DisplayName="spiked collar" Tile="Items/catsdogs/spikedcollar.png" RenderString="w" ColorString="&amp;w" DetailColor="y" />
-		<part Name="Armor" AV="0" DV="1" WornOn="Face" />
+		<part Name="Render" DisplayName="spiked collar" Tile="Items/catsdogs/spikedcollar.png" RenderString="]" ColorString="&amp;w" DetailColor="y" />
+		<part Name="Armor" AV="1" DV="0" WornOn="Face" />
 		<part Name="Description" Short="Boiled and beaten, a goat leather strip threatens with studs of metallic deterrence." />
 		<part Name="Commerce" Value="15" />
 		<tag Name="EquipSound" Value="sfx_equip_material_generic_leather" />
@@ -55,7 +55,7 @@
 	</object>
   
   	<object Name="Sibs_CatsDogs_HerdingScarf" Inherits="BaseFaceJewelry">
-		<part Name="Render" DisplayName="herding scarf" Tile="Items/catsdogs/herdingscarf.png" RenderString="w" ColorString="&amp;R" DetailColor="r" />
+		<part Name="Render" DisplayName="herding scarf" Tile="Items/catsdogs/herdingscarf.png" RenderString=")" ColorString="&amp;R" DetailColor="r" />
 		<part Name="Armor" AV="0" DV="1" WornOn="Face" />
 		<part Name="Description" Short="Crimson drapes around the neck, broadcasting oneself as guardian and friend to mud dwellers." />
 		<part Name="Commerce" Value="25" />
@@ -67,7 +67,7 @@
 
 	<object Name="Sibs_CatsDogs_CatGodDrop" Inherits="BaseDagger">
 		<part Name="Render" DisplayName="{{w|Claw}} of the {{Y|Feline God}}" ColorString="&amp;M" DetailColor="r" Tile="Items/catsdogs/godclaw.png" />
-		<part Name="MeleeWeapon" HitBonus="3" PenBonus="1" MaxStrengthBonus="9999" Ego="1" BaseDamage="4d2" Skill="ShortBlades" Stat="Strength" />
+		<part Name="MeleeWeapon" HitBonus="2" PenBonus="1" MaxStrengthBonus="9999" Ego="1" BaseDamage="4d2" Skill="ShortBlades" Stat="Strength" />
 		<part Name="Commerce" Value="400" />
 		<part Name="ItemElements" Elements="might::6" />
 		<part Name="Description" Short="Plucked off the body of the canyon Saad, one of Her many metakeratin blades stands wrapped with laced safety for the wielder. Alongside sharp peers, Her tool enters history not as writee but as writer." />
@@ -129,7 +129,7 @@
 		<part Name="Armor" AV="0" DV="0" WornOn="Head" />
 		<part Name="Render" DisplayName="auricle-adorned {{plastifer|plastifer}} headband" Tile="Items/catsdogs/catears.png" ColorString="&amp;y" DetailColor="w" RenderString="]" />
 		<part Name="Commerce" Value="300" />
-		<part Name="Description" Short="Above a stiffened foam wreath, a facsimile of feline auricles is born out of fibers weaved from eons-old remains given volume but no shape." />
+		<part Name="Description" Short="Above a stiffened foam wreath, a facsimile of feline auricles is born out of fibers weaved from eons-old remains, given volume but no shape." />
 		<part Name="AddsRep" Faction="Cats:400,Antelopes:-400" />
 		<part Name="Physics" Weight="1" />
 		<part Name="Springy" Factor="0.8" />
