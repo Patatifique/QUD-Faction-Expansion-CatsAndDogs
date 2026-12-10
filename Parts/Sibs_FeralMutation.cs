@@ -11,12 +11,6 @@ namespace XRL.World.Parts.Mutation
         public const string EQUIPMENT_BLUEPRINT = "Sibs_CatsDogs_MutationJaws";
         public const string MANAGER_ID = "Mutation::Sibs_FeralMutation";
 
-        public Sibs_FeralMutation()
-        {
-            DisplayName = "Feral Jaws";
-            Type = "Physical";
-        }
-
         public override bool CanLevel() => false;
 
         public override bool GeneratesEquipment() => true;

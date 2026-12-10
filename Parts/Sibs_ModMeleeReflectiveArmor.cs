@@ -83,10 +83,10 @@ namespace XRL.World.Parts
             return base.HandleEvent(E);
         }
 
-        public override bool HandleEvent(GetShortDescriptionEvent E)
+        public override bool GetDescription(GetShortDescriptionEvent E)
         {
             E.Postfix.AppendRules($"Reflects {this.Tier.ToString()}% damage back at your attackers, rounded up.");
-            return base.HandleEvent(E);
+            return base.GetDescription(E);
         }
 
         public override bool HandleEvent(GetItemElementsEvent E)
