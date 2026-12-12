@@ -33,31 +33,17 @@ namespace XRL.World.Effects
             get
             {
             if (this._MutationDisplayName == null)
-                this._MutationDisplayName = FabricateInstance()?.GetDisplayName() ?? typeof(Regeneration).Name;
+                this._MutationDisplayName = new Regeneration().DisplayName;
             return this._MutationDisplayName;
             }
             set => this._MutationDisplayName = value;
         }
 
-        protected static Regeneration FabricateInstance()
-        {
-        if (MutationFactory.TryGetFirstMutationEntryByClass(typeof(Regeneration).Name, out var Entry))
-            return (Regeneration)BaseMutation.Create(Entry);
-
-        MetricsManager.LogError("Sibs_CookingDomainRegen_UnitRegenerationMutationOrToughness:: FabricateInstance: Regeneration not found");
-        return null;
-        }
         public override void Init(GameObject target)
         {
-            Regeneration obj = FabricateInstance();
-            if (obj == null)
-            {
-                MetricsManager.LogError("Sibs_CookingDomainRegen_UnitRegenerationMutationOrToughness::Init", "Couldn't fabricate instance of Regeneration");
-                _MutationDisplayName = typeof(Regeneration).Name;
-                return;
-            }
+            Regeneration obj = new Regeneration();
             this.wasApplied = false;
-            this._MutationDisplayName = obj.GetDisplayName();
+            this._MutationDisplayName = obj.DisplayName;
             this.ClassName = obj.Name;
             this.TrackingProperty = "Equipped" + this.ClassName;
             if (!target.HasPart(typeof (Regeneration)))
@@ -123,22 +109,10 @@ namespace XRL.World.Effects
                 return;
             }
 
-            string name = typeof(Regeneration).Name;
-
-            if (!MutationFactory.TryGetFirstMutationEntryByClass(name, out var Entry))
-            {
-                MetricsManager.LogError("Mutation entry by class " + name + " not found");
-                return;
-            }
-
+            string name = typeof (Regeneration).Name;
             if (!go.HasPart(name))
-                go.SetIntProperty(this.TrackingProperty, 1);
-
-            this.modTracker = go.RequirePart<Mutations>().AddMutationMod(
-                Entry,
-                this.Tier,
-                Mutations.MutationModifierTracker.SourceType.Cooking,
-                parent.DisplayName);
+            go.SetIntProperty(this.TrackingProperty, 1);
+            this.modTracker = go.RequirePart<Mutations>().AddMutationMod(name, Level: this.Tier, SourceType: Mutations.MutationModifierTracker.SourceType.Cooking, SourceName: parent.DisplayName);
             go.RegisterEffectEvent(parent, "BeforeMutationAdded");
             go.Body?.RegenerateDefaultEquipment();
             go.SyncMutationLevelAndGlimmer();
